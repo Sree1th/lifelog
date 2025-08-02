@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Life Duration Calculator</title>
+  <link href="https://fonts.cdnfonts.com/css/druk-wide-bold" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Druk Wide Bold', sans-serif;
+      text-align: center;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 36px;
+    }
+
+    input[type="text"] {
+      font-family: 'Druk Wide Bold', sans-serif;
+      padding: 16px 24px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #1E3D59;
+      color: white;
+      width: 260px;
+      text-align: center;
+    }
+
+    button {
+      font-family: 'Druk Wide Bold', sans-serif;
+      padding: 16px 24px;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: black;
+      color: white; /* Updated text color */
+      width: 260px;
+      height: 60px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      font-size: 24px;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 10px;
+      width: 70%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .thoughts {
+      margin-top: 20px;
+      font-size: 18px;
+      font-style: italic;
+      color: #87CEEB;
+    }
+  </style>
+</head>
+<body>
+  <h1>How Long Have You Lived?</h1>
+
+  <input
+    type="text"
+    id="birthDate"
+    placeholder="DD-MM-YYYY"
+    pattern="^\\d{2}-\\d{2}-\\d{4}$"
+    title="Enter date in DD-MM-YYYY format (e.g. 15-08-1990)"
+    maxlength="10"
+    required
+  ><br>
+
+  <button onclick="calculateLife()">Calculate</button>
+  <div id="result"></div>
+  <div class="thoughts" id="thoughts"></div>
+
+  <script>
+    const thoughtList = [
+      "Time whispers through everything we love and fear.",
+      "Each minute gone is a moment never to return.",
+      "Time isn't just passing—it’s shaping who we are becoming.",
+      "What we do with time transforms what it means to us.",
+      "Time can be cruel, kind, or beautifully indifferent."
+    ];
+
+    document.getElementById("birthDate").addEventListener("input", function (e) {
+      let input = e.target.value.replace(/\D/g, "").slice(0, 8);
+      if (input.length >= 5)
+        input = `${input.slice(0,2)}-${input.slice(2,4)}-${input.slice(4,8)}`;
+      else if (input.length >= 3)
+        input = `${input.slice(0,2)}-${input.slice(2)}`;
+      e.target.value = input;
+    });
+
+    function calculateLife() {
+      const input = document.getElementById("birthDate").value;
+      const [day, month, year] = input.split("-");
+      if (!day || !month || !year || year.length !== 4) {
+        alert("Please enter a valid date in DD-MM-YYYY format.");
+        return;
+      }
+
+      const birthDate = new Date(`${year}-${month}-${day}`);
+      if (isNaN(birthDate)) {
+        alert("Invalid date. Please try again.");
+        return;
+      }
+
+      const now = new Date();
+      const diff = now - birthDate;
+
+      const totalMinutes = Math.floor(diff / 60000);
+      const totalHours = Math.floor(diff / 3600000);
+
+      document.getElementById("result").innerText =
+        `You've lived approximately ${totalHours.toLocaleString()} hours and ${totalMinutes.toLocaleString()} minutes.`;
+      document.getElementById("result").style.display = "block";
+
+      let i = 0;
+      const thoughtsEl = document.getElementById("thoughts");
+      thoughtsEl.innerText = thoughtList[i];
+      clearInterval(window.thoughtInterval);
+      window.thoughtInterval = setInterval(() => {
+        i = (i + 1) % thoughtList.length;
+        thoughtsEl.innerText = thoughtList[i];
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
